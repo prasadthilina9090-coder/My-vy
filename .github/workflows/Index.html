@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Search Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Database Search</h1>
+            <p>Search users by name, email, or city using URL parameters</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-form">
+                <input type="text" id="searchInput" placeholder="Enter name, email, or city..." 
+                       value="">
+                <select id="searchField">
+                    <option value="all">All Fields</option>
+                    <option value="name">Name</option>
+                    <option value="email">Email</option>
+                    <option value="city">City</option>
+                </select>
+                <button onclick="performSearch()">Search</button>
+                <button onclick="clearSearch()">Clear</button>
+            </div>
+            
+            <div class="url-display">
+                <strong>Current URL:</strong> 
+                <span id="currentUrl"></span>
+                <button onclick="copyUrl()">📋 Copy URL</button>
+            </div>
+        </div>
+
+        <div id="results" class="results">
+            <div class="loading" id="loading" style="display: none;">
+                Searching...
+            </div>
+            <div class="no-results" id="noResults" style="display: none;">
+                No results found. Try a different search.
+            </div>
+            <div id="resultsList"></div>
+        </div>
+
+        <div class="examples">
+            <h3>Quick Search Examples:</h3>
+            <div class="example-links">
+                <a href="?q=john&field=name" class="example-btn">John (Name)</a>
+                <a href="?q=gmail&field=email" class="example-btn">Gmail (Email)</a>
+                <a href="?q=London&field=city" class="example-btn">London (City)</a>
+                <a href="?q=developer" class="example-btn">Developer (All)</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
